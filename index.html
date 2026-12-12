@@ -163,6 +163,21 @@ main>section.sheet>.wrap{width:100%}
 @media (max-width:520px){.hdr-in .btn-incorp{position:relative;overflow:visible}.btn-incorp .bc-soon{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);padding:2px 5px;font-size:7.5px;letter-spacing:.06em;background:#2A2417;border:1px solid rgba(203,176,140,.45);line-height:1.2}}
 </style>
 <script id="go-embreve">document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-embreve]');if(a){e.preventDefault();e.stopPropagation()}},true);</script>
+<style id="go-menu-2026-12">
+.nav a.nav-ext{display:inline-flex;align-items:center;gap:8px}
+.nav a.nav-ext svg{width:.8em;height:.8em;color:var(--gold-hi);flex:none}
+</style>
+<script id="go-menu-fecha">
+document.addEventListener('DOMContentLoaded',()=>{const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn');if(!nav||!btn)return;
+  let y0=0;const close=()=>{if(nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}};
+  new MutationObserver(()=>{if(nav.classList.contains('open'))y0=scrollY}).observe(nav,{attributes:true,attributeFilter:['class']});
+  addEventListener('scroll',()=>{if(nav.classList.contains('open')&&Math.abs(scrollY-y0)>24)close()},{passive:true});
+  addEventListener('wheel',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))close()},{passive:true});
+  addEventListener('touchmove',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))close()},{passive:true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target))close()});
+});
+</script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -176,6 +191,7 @@ main>section.sheet>.wrap{width:100%}
 <a href="#trajetoria">Trajetória</a>
 <a href="#parceiros">Cases</a>
 <a href="#go-experience">Go Experience</a>
+<a href="https://central.gocompany360.com.br/" target="_blank" rel="noopener noreferrer" class="nav-ext" aria-label="Eventos, na Central do Corretor (abre em nova aba)">Eventos<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11L11 5M6 5h5v5"/></svg></a>
 <a href="#contato">Contato</a>
 </nav>
 <a aria-label="Central do Corretor (abre em nova aba)" class="btn-corretor" href="https://central.gocompany360.com.br/" rel="noopener noreferrer" target="_blank">
